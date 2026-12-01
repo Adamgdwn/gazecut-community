@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "component": "MediaPipe Face Landmarker model bundle",
+  "model": "face_landmarker",
+  "variant": "float16",
+  "version": 1,
+  "official_overview": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker",
+  "download_url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+  "filename": "face_landmarker.task",
+  "size_bytes": 3758596,
+  "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "install_path": "assets/models/face_landmarker.task",
+  "component_model_cards": {
+    "face_detector": "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20%28Short%20Range%29.pdf",
+    "face_mesh": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf",
+    "blendshapes": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Blendshape%20V2.pdf"
+  },
+  "reported_license": "Apache-2.0",
+  "license_status": "The official model page identifies the three models packaged in this bundle, and each linked official component model card reports Apache License 2.0. Retain those cards and the Apache 2.0 text as release evidence; final bundled-notice and human license review remain required before external redistribution.",
+  "data_note": "The model runs locally. The model file contains no GazeCut user data."
+}

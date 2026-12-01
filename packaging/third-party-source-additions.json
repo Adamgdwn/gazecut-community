@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "review-candidate",
+  "archives": [
+    {
+      "name": "ffmpeg-7.1.tar.xz",
+      "size_bytes": 11011364,
+      "sha256": "40973d44970dbc83ef302b0609f2e74982be2d85916dd2ee7472d30678a7abe6",
+      "url": "https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz",
+      "authority": "FFmpeg release signature"
+    },
+    {
+      "name": "ffmpeg-8.1.1.tar.xz",
+      "size_bytes": 11709440,
+      "sha256": "b6863adde98898f42602017462871b5f6333e65aec803fdd7a6308639c52edf3",
+      "url": "https://ffmpeg.org/releases/ffmpeg-8.1.1.tar.xz",
+      "authority": "FFmpeg release signature"
+    },
+    {
+      "name": "qtbase-everywhere-opensource-src-5.15.19.tar.xz",
+      "size_bytes": 51588440,
+      "sha256": "51e91c73abacab81e64efd01bf95794e79c0e605ad80947a024769f0dd620a32",
+      "url": "https://download.qt.io/archive/qt/5.15/5.15.19/submodules/qtbase-everywhere-opensource-src-5.15.19.tar.xz",
+      "authority": "Qt source mirrorlist SHA-256"
+    },
+    {
+      "name": "qtdeclarative-everywhere-src-6.11.1.tar.xz",
+      "size_bytes": 38744644,
+      "sha256": "52e670f670b0304f534b24f98c47ceb8a41bb710464414ebc9527ec71cc86aa4",
+      "url": "https://download.qt.io/official_releases/qt/6.11/6.11.1/submodules/qtdeclarative-everywhere-src-6.11.1.tar.xz",
+      "authority": "Qt source mirrorlist SHA-256"
+    },
+    {
+      "name": "qtwayland-everywhere-src-6.11.1.tar.xz",
+      "size_bytes": 903616,
+      "sha256": "95788aa502f75441d4edf65932b235f76523084e13dbbb7b9ee2d207b32bd9b3",
+      "url": "https://download.qt.io/official_releases/qt/6.11/6.11.1/submodules/qtwayland-everywhere-src-6.11.1.tar.xz",
+      "authority": "Qt source mirrorlist SHA-256"
+    },
+    {
+      "name": "qtwebengine-everywhere-src-6.11.1.tar.xz",
+      "size_bytes": 578914356,
+      "sha256": "679c66ccc6c158fc215e9c58ef160331ecd29974232e345c05161889f8667083",
+      "url": "https://download.qt.io/official_releases/qt/6.11/6.11.1/submodules/qtwebengine-everywhere-src-6.11.1.tar.xz",
+      "authority": "Qt source mirrorlist SHA-256"
+    },
+    {
+      "name": "opencv-python-93.tar.gz",
+      "size_bytes": 1130272,
+      "sha256": "319712e131f336dd5d1e3d6131d20ec7c7e922b93038858ef015c58f634ab1ee",
+      "url": "https://codeload.github.com/opencv/opencv-python/tar.gz/refs/tags/93",
+      "authority": "Locally observed GitHub archive hash"
+    },
+    {
+      "name": "opencv-ffmpeg-build-scripts-06dc20ca.zip",
+      "size_bytes": 21782,
+      "sha256": "6227345716ecd6080414f56e9829c0fcd8400cbe9495c8d57253bf1d3c22fd3d",
+      "url": "https://github.com/opencv/opencv_3rdparty/tree/06dc20cad65dc7fcf784f70c95d46750520889a7/ffmpeg",
+      "authority": "Locally curated source and scripts from pinned GitHub commit"
+    },
+    {
+      "name": "opencv-plugin-a0a660fc.tar.gz",
+      "size_bytes": 81508684,
+      "sha256": "5d97bddd4c5d2895dddafe6aff211b9fc1add564887263b7c062f2699660bf1d",
+      "url": "https://codeload.github.com/opencv/opencv/tar.gz/a0a660fcb1e58a295e6caa6aee64ed4d369b0181",
+      "authority": "Locally observed GitHub archive hash"
+    },
+    {
+      "name": "opencv-wheel-40738fb1.tar.gz",
+      "size_bytes": 81622927,
+      "sha256": "23affb17b8f7a46517a62b5e9fa637a8bc660acb5460bef9f130ee939df01ebb",
+      "url": "https://codeload.github.com/opencv/opencv/tar.gz/40738fb16ceddb5fb3fea747585f7ce6abb0605b",
+      "authority": "Locally observed GitHub archive hash"
+    },
+    {
+      "name": "opencv-contrib-wheel-755e5067.tar.gz",
+      "size_bytes": 72481478,
+      "sha256": "fb41fb992c3d67c741b0a3dd7f119bdd6bb225e97d5fcf46bcca77c7ec9a8468",
+      "url": "https://codeload.github.com/opencv/opencv_contrib/tar.gz/755e50675d97db9b7d449d8bd6b09888646f6c6e",
+      "authority": "Locally observed GitHub archive hash"
+    },
+    {
+      "name": "openh264-v2.5.0-8c7008ae.tar.gz",
+      "size_bytes": 60304002,
+      "sha256": "0a12daa5a7fefc3acf5f6485fe21159399351cd4b83af80dde525fa520f17820",
+      "url": "https://codeload.github.com/cisco/openh264/tar.gz/8c7008aeb6335e7d36ab0d9a023a63f82a8eaac0",
+      "authority": "Locally observed GitHub archive hash"
+    },
+    {
+      "name": "libvpx-v1.16.0-04def0a0.tar.gz",
+      "size_bytes": 5683761,
+      "sha256": "439d780c425c785a1181880955ad9eff9bd3db363538340c39506e8284e716f9",
+      "url": "https://chromium.googlesource.com/webm/libvpx/+archive/04def0a07f8bfa95785e30e6db95036cda17f9b2.tar.gz",
+      "authority": "Locally observed Gitiles archive hash"
+    },
+    {
+      "name": "libaom-3.14.1.tar.gz",
+      "size_bytes": 6368868,
+      "sha256": "44bf90dbd23e734d50e70a8c41c285193922938bd0d3bc2ee56764d181d55ef5",
+      "url": "https://storage.googleapis.com/aom-releases/libaom-3.14.1.tar.gz",
+      "authority": "AOMedia release archive"
+    }
+  ]
+}

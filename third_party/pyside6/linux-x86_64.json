@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "component": "Qt for Python native Wayland screen-capture boundary",
+  "platform": "linux-x86_64",
+  "packages": [
+    {
+      "name": "PySide6-Addons",
+      "version": "6.11.1",
+      "filename": "pyside6_addons-6.11.1-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "sha256_hex_groups": [
+        "8e6c65fb",
+        "d73a512d",
+        "6f72cda8",
+        "d8277444",
+        "a85a34dc",
+        "99dd1dae",
+        "9c21d35b",
+        "8671bb1f"
+      ],
+      "reported_license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "source": "https://pypi.org/project/PySide6-Addons/6.11.1/"
+    },
+    {
+      "name": "PySide6-Essentials",
+      "version": "6.11.1",
+      "filename": "pyside6_essentials-6.11.1-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "sha256_hex_groups": [
+        "e3ef7027",
+        "b41e4e55",
+        "fadb56e3",
+        "b3257dc8",
+        "ee92154b",
+        "639fe67f",
+        "c4c8e05e",
+        "9d976c60"
+      ],
+      "reported_license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "source": "https://pypi.org/project/PySide6-Essentials/6.11.1/"
+    }
+  ],
+  "selected_addons_module": "PySide6.QtMultimedia",
+  "selection_reason": "Qt 6.11 uses the standard XDG ScreenCast portal and PipeWire on Wayland, preserving the operating system's explicit display-consent journey while exposing transient frames to the existing local FFmpeg recording graph.",
+  "observed_qt_multimedia_backend": {
+    "name": "FFmpeg",
+    "version": "7.1.3",
+    "reported_license": "LGPL version 2.1 or later",
+    "libraries_present_in_wheel": [
+      "libavcodec.so.61.19.101",
+      "libavformat.so.61.7.100",
+      "libavutil.so.59.39.100",
+      "libswscale.so.8.3.100"
+    ]
+  },
+  "privacy_boundary": "Display pixels remain in Qt-owned memory and a mode-0600 FIFO under a mode-0700 runtime directory. No display name, endpoint, frame, or portal token is persisted in settings, manifests, or logs.",
+  "distribution_status": "Approved for editable-source development and owner acceptance only. Linux package promotion remains held for exact Qt/FFmpeg source, notice, relinking, and transitive redistribution review."
+}

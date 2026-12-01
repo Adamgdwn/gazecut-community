@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+.venv-package/
+
+# Build and package output
+build/
+dist/
+*.spec.bak
+*.zip
+
+# GazeCut runtime data and large third-party assets
+bin/*
+!bin/.gitkeep
+assets/models/*.task
+assets/models/*.pt
+sessions/
+logs/
+*.mkv
+*.mp4
+*.partial
+*_publishing_review.json
+
+# Local tooling
+node_modules/
+.wrangler/
+.dev.vars*
+.graphify/
+graphify-out/
+.idea/
+.vscode/
+
+# Isolated Android companion output and machine-local configuration
+mobile/android-camera/.gradle/
+mobile/android-camera/.kotlin/
+mobile/android-camera/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Operating-system files
+Thumbs.db
+.DS_Store

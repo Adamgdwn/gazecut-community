@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "component": "FFmpeg and FFprobe system prerequisite",
+  "platform": "linux-x86_64",
+  "distribution_model": "not bundled",
+  "supported_baseline": "Pop!_OS 24.04 or Ubuntu 24.04 x86_64 with the distribution FFmpeg 6.1 series",
+  "observed_version": "6.1.1",
+  "required_tools": [
+    "ffmpeg",
+    "ffprobe",
+    "pactl"
+  ],
+  "required_inputs": [
+    "pulse",
+    "v4l2"
+  ],
+  "required_audio_encoder": "aac",
+  "selection_reason": "The first Linux candidate keeps the already-proven distribution media engine outside the proprietary application bundle while dependency redistribution remains under review.",
+  "operator_contract": "GazeCut diagnoses the installed pair and fails closed when its filters, inputs, audio encoder, or a tested H.264 encoder are unavailable.",
+  "distribution_status": "System prerequisite only; no FFmpeg or FFprobe executable is copied into the Linux package."
+}

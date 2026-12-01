@@ -1,0 +1,8 @@
+# Linux-only package build dependencies for CPython 3.12 x86_64.
+# Install after requirements-linux-lock.txt with --no-deps --require-hashes.
+altgraph==0.17.5 \
+    --hash=sha256:f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597
+pyinstaller==6.21.0 \
+    --hash=sha256:605169523a6b5ace39f13dfbff21add9f2bc43df99c7daf9394fefb2c45e8b6f
+pyinstaller-hooks-contrib==2026.6 \
+    --hash=sha256:fd13b8ac126b35361175edacd41a0d97080b75dd5f4b594ecefefff969509dd3

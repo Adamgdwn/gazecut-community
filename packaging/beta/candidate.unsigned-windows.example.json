@@ -1,0 +1,84 @@
+{
+  "application_version": "0.1.0b1",
+  "artifact_filename": "GazeCut-0.1.0-beta.1-windows-x64.zip",
+  "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "gates": {
+    "automated-checks": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "github-actions:replace-with-run-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "clean-machine-install": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "local-evidence:replace-with-safe-record-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "dependency-integrity": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "github-actions:replace-with-run-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "human-release-approval": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "release-review:replace-with-approval-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "package-self-test": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "github-actions:replace-with-run-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "physical-recording-workflow": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "local-evidence:replace-with-safe-record-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "privacy-scan": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "github-actions:replace-with-run-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "secret-scan": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "github-actions:replace-with-run-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "third-party-redistribution-review": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "release-review:replace-with-review-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "upgrade-rollback-uninstall": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "local-evidence:replace-with-safe-record-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "windows-unsigned-beta-approval": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "release-review:replace-with-unsigned-beta-approval-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    },
+    "zero-owned-helper-cleanup": {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence_ref": "local-evidence:replace-with-safe-record-id",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "status": "held"
+    }
+  },
+  "release_channel": "windows-unsigned-technical-beta",
+  "release_tag": "v0.1.0-beta.1",
+  "schema_version": 3,
+  "source_commit": "0000000000000000000000000000000000000000",
+  "target": "windows-x64"
+}

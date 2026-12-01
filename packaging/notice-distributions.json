@@ -1,0 +1,18 @@
+{
+  "common": [
+    "absl-py", "altgraph", "certifi", "cffi", "charset-normalizer", "contourpy",
+    "cryptography", "cycler", "idna", "iniconfig",
+    "filelock", "flatbuffers", "fonttools", "fsspec", "jaraco.classes",
+    "jaraco-context", "jaraco-functools", "jinja2", "keyring", "kiwisolver",
+    "llvmlite", "markupsafe", "matplotlib", "mediapipe", "more-itertools",
+    "mpmath", "networkx", "numba", "numpy", "openai-whisper",
+    "opencv-contrib-python", "packaging", "pillow", "pluggy", "pycparser",
+    "pygments", "pyinstaller", "pytest",
+    "pyinstaller-hooks-contrib", "pyparsing", "pyside6-essentials",
+    "python-dateutil", "pyyaml", "regex", "requests", "setuptools", "shiboken6", "six",
+    "sounddevice", "sympy", "tiktoken", "torch", "tqdm", "typing-extensions", "urllib3"
+  ],
+  "windows-x64": ["colorama", "pefile", "pywin32-ctypes"],
+  "linux-x86_64": ["jeepney", "pyside6-addons", "secretstorage"],
+  "macos-arm64": []
+}

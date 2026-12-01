@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "component": "FFmpeg and FFprobe",
+  "platform": "windows-x64",
+  "upstream_project": "FFmpeg",
+  "upstream_download_page": "https://ffmpeg.org/download.html",
+  "build_provider": "BtbN/FFmpeg-Builds",
+  "build_provider_repository": "https://github.com/BtbN/FFmpeg-Builds",
+  "build_recipe_url": "https://github.com/BtbN/FFmpeg-Builds/tree/8267213e26c1031621e6e1210fe3aa4867214f6a",
+  "release_tag": "autobuild-2026-08-31-13-27",
+  "release_url": "https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-08-31-13-27",
+  "published_at": "2026-08-31T13:28:30Z",
+  "source_revision": "n8.1.2-50-g1a748fe2cd",
+  "ffmpeg_source_url": "https://github.com/FFmpeg/FFmpeg/tree/1a748fe2cd43e3ead22fafb1b5b7d77f153898a8",
+  "variant": "win64-lgpl-8.1",
+  "archive_name": "ffmpeg-n8.1.2-50-g1a748fe2cd-win64-lgpl-8.1.zip",
+  "asset_id": 538025211,
+  "download_url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-08-31-13-27/ffmpeg-n8.1.2-50-g1a748fe2cd-win64-lgpl-8.1.zip",
+  "archive_size_bytes": 146078616,
+  "archive_sha256": "f6274bbd9c247f9e90c1bbed066b03ed4a3907cece2fb91be6dd352393936365",
+  "retention_note": "Month-end upstream build retained for two years. Review or replace this exact pin before August 2028; never fall back to latest or bypass checksums.",
+  "license_variant": "lgpl",
+  "reported_license": "LGPL-3.0-or-later",
+  "required_build_configuration": [
+    "--enable-version3",
+    "--enable-libopenh264",
+    "--enable-libsrt",
+    "--disable-libx264",
+    "--disable-libx265"
+  ],
+  "forbidden_build_configuration": [
+    "--enable-gpl",
+    "--enable-nonfree"
+  ],
+  "executable_sha256": {
+    "ffmpeg.exe": "9c60da6c0b083110d59084ea39f60ae149aa3e031c3b4bb4f573fafa1c1e7cea",
+    "ffprobe.exe": "67176fa62f89f94c3bcd379fd05677a25651569a2eb8880ec2194e62c82be412"
+  },
+  "distribution_status": "Development use only until the actual build configuration and third-party license obligations receive a packaging review."
+}

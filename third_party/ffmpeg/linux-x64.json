@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "component": "FFmpeg and FFprobe",
+  "platform": "linux-x64",
+  "upstream_project": "FFmpeg",
+  "upstream_download_page": "https://ffmpeg.org/download.html",
+  "build_provider": "BtbN/FFmpeg-Builds",
+  "release_tag": "autobuild-2026-09-08-23-15",
+  "published_at": "2026-09-08T23:17:06Z",
+  "source_revision": "n8.1.2-51-g7ba069f4f1",
+  "variant": "linux64-lgpl-8.1",
+  "archive_name": "ffmpeg-n8.1.2-51-g7ba069f4f1-linux64-lgpl-8.1.tar.xz",
+  "download_url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-09-08-23-15/ffmpeg-n8.1.2-51-g7ba069f4f1-linux64-lgpl-8.1.tar.xz",
+  "archive_size_bytes": 112303684,
+  "archive_sha256": "7ca9dd829727765e458e93300111b6bb77a2251452164709ca1ec52fce171bc2",
+  "reported_license": "LGPL-3.0-or-later",
+  "executable_sha256": {
+    "ffmpeg": "c8f87675e61abcf88b2f7ad5c1d0947d60245dbee8cea48c63b335a8a57eb6a7",
+    "ffprobe": "03558dbaf2968e76a069f09a8d42b2d7564e7c3f93f4dfb000354c360aa8dd1d"
+  },
+  "distribution_status": "Owner development use only. Native Linux package redistribution and release review remain held."
+}

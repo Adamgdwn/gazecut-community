@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "component": "PyInstaller packaging toolchain",
+  "platform": "windows-x64",
+  "package": "pyinstaller",
+  "version": "6.21.0",
+  "upstream_project": "PyInstaller",
+  "upstream_documentation": "https://pyinstaller.org/en/v6.21.0/",
+  "pypi_release": "https://pypi.org/project/pyinstaller/6.21.0/",
+  "reported_license": "GPL-2.0-or-later WITH Bootloader-exception",
+  "selection_reason": "Current mature Windows packaging release with Python 3.12 support and a one-folder runtime that does not require Python on the operator machine.",
+  "windows_wheel": {
+    "filename": "pyinstaller-6.21.0-py3-none-win_amd64.whl",
+    "size_bytes": 1397487,
+    "sha256": "7fae06c494ce0ebfe6bd3055c0e409def884f63af2e3705d06bd431ad9237fc7"
+  },
+  "locked_dependencies": [
+    {
+      "package": "altgraph",
+      "version": "0.17.5",
+      "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+      "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "reported_license": "MIT"
+    },
+    {
+      "package": "pefile",
+      "version": "2024.8.26",
+      "filename": "pefile-2024.8.26-py3-none-any.whl",
+      "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "reported_license": "MIT"
+    },
+    {
+      "package": "pyinstaller-hooks-contrib",
+      "version": "2026.6",
+      "filename": "pyinstaller_hooks_contrib-2026.6-py3-none-any.whl",
+      "sha256": "fd13b8ac126b35361175edacd41a0d97080b75dd5f4b594ecefefff969509dd3",
+      "reported_license": "Apache-2.0 OR GPL-2.0-or-later"
+    },
+    {
+      "package": "pywin32-ctypes",
+      "version": "0.2.3",
+      "filename": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+      "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "reported_license": "BSD-3-Clause"
+    },
+    {
+      "package": "setuptools",
+      "version": "83.0.0",
+      "filename": "setuptools-83.0.0-py3-none-any.whl",
+      "sha256": "29b23c360f22f414dc7336bb39178cc7bcbf6021ed2733cde173f09dba19abb3",
+      "reported_license": "MIT"
+    }
+  ],
+  "distribution_note": "PyInstaller's bootloader exception permits distributing the generated application under the application's chosen license, subject to every bundled dependency's license.",
+  "distribution_status": "Approved for the bounded internal one-folder build. Final GazeCut redistribution remains held for the complete dependency and model license review."
+}

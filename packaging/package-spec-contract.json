@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "entry_script": "src/gazecut/__main__.py",
+  "common_data": [
+    [
+      "src/gazecut/resources/licence-keys.json",
+      "gazecut/resources"
+    ],
+    [
+      "assets/models/face_landmarker.task",
+      "assets/models"
+    ],
+    [
+      "third_party/mediapipe/face-landmarker.json",
+      "third_party/mediapipe"
+    ],
+    [
+      "assets/models/whisper-base.pt",
+      "assets/models"
+    ],
+    [
+      "third_party/openai-whisper/base-model.json",
+      "third_party/openai-whisper"
+    ],
+    [
+      "packaging/package-spec-contract.json",
+      "packaging"
+    ],
+    [
+      "src/gazecut/resources/creator-workflow-premium.png",
+      "gazecut/resources"
+    ],
+    [
+      "src/gazecut/resources/demo-camera-angles.png",
+      "gazecut/resources"
+    ],
+    [
+      "src/gazecut/resources/cutting-room-premium.png",
+      "gazecut/resources"
+    ],
+    [
+      "src/gazecut/resources/camera-prep-room-premium.png",
+      "gazecut/resources"
+    ],
+    [
+      "src/gazecut/resources/subscription-components.json",
+      "gazecut/resources"
+    ]
+  ],
+  "platform_data": {
+    "windows-x64": [
+      [
+        "src/gazecut/resources/gazecut.ico",
+        "assets"
+      ]
+    ],
+    "linux-x86_64": [
+      [
+        "src/gazecut/resources/gazecut-icon.png",
+        "assets"
+      ]
+    ],
+    "macos-arm64": [
+      [
+        "src/gazecut/resources/gazecut.icns",
+        "assets"
+      ],
+      [
+        "packaging/macos/Info.plist",
+        "packaging/macos"
+      ],
+      [
+        "THIRD_PARTY_NOTICES.md",
+        "licenses"
+      ]
+    ]
+  },
+  "macos_bundle": {
+    "bundle_identifier": "io.github.adamgdwn.gazecut",
+    "executable_name": "GazeCutLauncher",
+    "minimum_system_version": "15.5",
+    "maximum_development_app_size_bytes": 2000000000,
+    "maximum_development_dmg_size_bytes": 1000000000
+  },
+  "windows_package_policy": {
+    "maximum_unpacked_size_bytes": 1425000000,
+    "maximum_archive_size_bytes": 650000000,
+    "forbidden_top_level_entries": [
+      ".git",
+      ".github",
+      "build",
+      "docs",
+      "examples",
+      "src",
+      "tests"
+    ],
+    "forbidden_top_level_file_names": [
+      "AGENTS.md",
+      "CARRY_FORWARD.md",
+      "CLAUDE.md",
+      "pyproject.toml",
+      "README.md",
+      "START_HERE.md"
+    ],
+    "forbidden_path_segments": [
+      "__pycache__"
+    ],
+    "allowed_python_source_top_level_entries": [
+      "cv2",
+      "torch"
+    ],
+    "forbidden_file_extensions": [
+      ".exp",
+      ".lib",
+      ".obj",
+      ".pdb",
+      ".py",
+      ".pyc",
+      ".pyo",
+      ".tmp",
+      ".whl"
+    ]
+  },
+  "excludes": [
+    "tkinter",
+    "PyQt5",
+    "PyQt6",
+    "PySide2",
+    "triton"
+  ],
+  "optimize": 1
+}

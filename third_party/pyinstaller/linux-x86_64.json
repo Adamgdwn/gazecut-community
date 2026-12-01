@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "component": "PyInstaller packaging toolchain",
+  "platform": "linux-x86_64",
+  "package": "pyinstaller",
+  "version": "6.21.0",
+  "upstream_project": "PyInstaller",
+  "upstream_documentation": "https://pyinstaller.org/en/v6.21.0/",
+  "pypi_release": "https://pypi.org/project/pyinstaller/6.21.0/",
+  "reported_license": "GPL-2.0-or-later WITH Bootloader-exception",
+  "selection_reason": "Current reviewed one-folder bundler with Python 3.12 and manylinux x86_64 support.",
+  "linux_wheel": {
+    "filename": "pyinstaller-6.21.0-py3-none-manylinux2014_x86_64.whl",
+    "sha256": "605169523a6b5ace39f13dfbff21add9f2bc43df99c7daf9394fefb2c45e8b6f"
+  },
+  "locked_dependencies": [
+    {
+      "package": "altgraph",
+      "version": "0.17.5",
+      "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+      "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "reported_license": "MIT"
+    },
+    {
+      "package": "pyinstaller-hooks-contrib",
+      "version": "2026.6",
+      "filename": "pyinstaller_hooks_contrib-2026.6-py3-none-any.whl",
+      "sha256": "fd13b8ac126b35361175edacd41a0d97080b75dd5f4b594ecefefff969509dd3",
+      "reported_license": "Apache-2.0 OR GPL-2.0-or-later"
+    },
+    {
+      "package": "setuptools",
+      "version": "83.0.0",
+      "filename": "setuptools-83.0.0-py3-none-any.whl",
+      "sha256": "29b23c360f22f414dc7336bb39178cc7bcbf6021ed2733cde173f09dba19abb3",
+      "reported_license": "MIT"
+    }
+  ],
+  "distribution_note": "PyInstaller's bootloader exception permits distributing the generated application under the application's chosen license, subject to every bundled dependency's license.",
+  "distribution_status": "Approved for bounded internal Linux candidate builds. External GazeCut redistribution remains held for the complete dependency and model license review."
+}

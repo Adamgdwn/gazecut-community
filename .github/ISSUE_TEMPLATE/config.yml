@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security report
+    url: mailto:support@gazecut.com?subject=GazeCut%20security%20report
+    about: Start with a minimal report. Do not send credentials or private media.
+  - name: Purchase, download or activation help
+    url: mailto:support@gazecut.com
+    about: Keep order references and private download links out of public issues.

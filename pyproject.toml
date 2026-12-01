@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gazecut"
+version = "0.1.0b7"
+description = "Local-first multi-camera recording and deferred automatic editing."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "GPL-3.0-only" }
+authors = [{ name = "GazeCut project owner" }]
+dependencies = [
+    "cryptography==50.0.1",
+    "keyring==25.7.0",
+    "mediapipe==0.10.32",
+    "numpy==2.4.6",
+    "openai-whisper==20250625",
+    "PySide6-Addons==6.11.1; sys_platform == 'linux'",
+    "PySide6-Essentials==6.11.1",
+]
+
+[project.scripts]
+gazecut = "gazecut.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gazecut = ["resources/*.icns", "resources/*.ico", "resources/*.png", "resources/*.json"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+qt_api = "pyside6"
+markers = [
+    "integration: exercises the pinned FFmpeg process boundary",
+    "long_preview: ten-minute synthetic preview stability gate",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "component": "MediaPipe Python",
+  "platform": "linux-x86_64",
+  "package": "mediapipe",
+  "version": "0.10.32",
+  "upstream_project": "MediaPipe",
+  "upstream_repository": "https://github.com/google-ai-edge/mediapipe",
+  "pypi_release": "https://pypi.org/project/mediapipe/0.10.32/",
+  "reported_license": "Apache-2.0",
+  "linux_wheel": {
+    "filename": "mediapipe-0.10.32-py3-none-manylinux_2_28_x86_64.whl",
+    "sha256": "4b0941fbbbce41862f13cb1850c4878c13dbc62cd5e81e74880051b7a20ce3b6"
+  },
+  "runtime_mode": "Local on-device inference only; no telemetry or network runtime is permitted.",
+  "privacy_selection": {
+    "selected_reason": "The pinned Linux wheel passes the repository's static uploader-marker rejection and syscall-level network-denied inference gate.",
+    "rejected_binary_markers": [
+      "https://play.googleapis.com/log",
+      "clearcut_logging_client.cc",
+      "portable_clearcut_uploader.cc"
+    ]
+  },
+  "distribution_status": "Internal candidate use only until transitive licenses and the Face Landmarker model redistribution decision are reviewed."
+}

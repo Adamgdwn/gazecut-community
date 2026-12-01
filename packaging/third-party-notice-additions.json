@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "notices": [
+    {
+      "name": "CPython-3.12.10-LICENSE.txt",
+      "size_bytes": 13936,
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/LICENSE"
+    },
+    {
+      "name": "Apache-2.0.txt",
+      "size_bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    {
+      "name": "MediaPipe-BlazeFace-Model-Card.pdf",
+      "size_bytes": 434425,
+      "sha256": "cd335c06fc0de7807cd815a0777a697932598bcdb28fa98adaaabf847485f758",
+      "url": "https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20%28Short%20Range%29.pdf"
+    },
+    {
+      "name": "MediaPipe-Face-Mesh-V2-Model-Card.pdf",
+      "size_bytes": 3476420,
+      "sha256": "c6add060f4ebfb37b2690136b6c711c7e5fcb7038baa2649ae3338b83979565a",
+      "url": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf"
+    },
+    {
+      "name": "MediaPipe-Blendshape-V2-Model-Card.pdf",
+      "size_bytes": 2324099,
+      "sha256": "c8e9cf60a39998f4b341740623917590e050d1c97004e2de4568d84e026445ae",
+      "url": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Blendshape%20V2.pdf"
+    }
+  ]
+}

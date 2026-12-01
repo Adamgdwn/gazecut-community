@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "component": "MediaPipe Python",
+  "platform": "windows-x64",
+  "package": "mediapipe",
+  "version": "0.10.32",
+  "upstream_project": "MediaPipe",
+  "upstream_repository": "https://github.com/google-ai-edge/mediapipe",
+  "pypi_release": "https://pypi.org/project/mediapipe/0.10.32/",
+  "reported_license": "Apache-2.0",
+  "windows_wheels": {
+    "py3": {
+      "filename": "mediapipe-0.10.32-py3-none-win_amd64.whl",
+      "size_bytes": 10211344,
+      "sha256": "438d98977a4e1b0f88070ad16537a328912f847ce9debf236da047b0b483cbfd"
+    }
+  },
+  "runtime_mode": "Local on-device inference only; no physical device ownership.",
+  "privacy_selection": {
+    "selected_reason": "The selected Windows binary contains no Clearcut uploader, MediaPipe analytics messages, or Google logging endpoint. It also fixes the missing Windows DLL export in 0.10.30 and the incorrect embedded wheel platform tag in 0.10.31.",
+    "rejected_versions": [
+      "0.10.35",
+      "1.0.0"
+    ],
+    "rejected_binary_markers": [
+      "https://play.googleapis.com/log",
+      "clearcut_logging_client.cc",
+      "portable_clearcut_uploader.cc"
+    ],
+    "note": "The rejected official Windows binary contains the listed network logger markers. MediaPipe 0.10.21 was rejected after its required Protobuf 4 dependency failed the vulnerability scan; 0.10.30 was rejected after real Windows initialization exposed a missing DLL export; 0.10.31 was rejected because its Windows wheel embeds a Linux platform tag and fails pip check. GazeCut's runtime invariant forbids telemetry."
+  },
+  "transitive_dependency_note": "The selected official package requires absl-py, NumPy, sounddevice, flatbuffers, OpenCV contrib, and matplotlib. GazeCut uses only NumPy directly; the remaining packages are package-imposed transitive dependencies and their APIs are outside GazeCut's architecture.",
+  "distribution_status": "Development use only until transitive licenses, the privacy-selected wheel, and packaged redistribution receive a dedicated review."
+}

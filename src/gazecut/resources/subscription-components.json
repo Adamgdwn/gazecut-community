@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "reviewed": "2026-10-14",
+  "routes": {
+    "claude_subscription": {
+      "version": "2.1.289",
+      "name": "claude",
+      "release_source": "https://downloads.claude.ai/claude-code-releases/2.1.289/manifest.json",
+      "setup_url": "https://code.claude.com/docs/en/setup",
+      "platforms": {
+        "linux-x86_64": {
+          "url": "https://downloads.claude.ai/claude-code-releases/2.1.289/linux-x64/claude",
+          "sha256": "a186b99e4a9c88366cd49df2f7dad56c61fc306ef0140b19ee64b7c42a8d1348",
+          "size": 246107320,
+          "format": "binary",
+          "member": null
+        },
+        "windows-x64": {
+          "url": "https://downloads.claude.ai/claude-code-releases/2.1.289/win32-x64/claude.exe",
+          "sha256": "bcc6d9117aec30ad9414490302a25414359c871f5647e32e49b055c92bf84e0b",
+          "size": 249522848,
+          "format": "binary",
+          "member": null
+        },
+        "macos-arm64": {
+          "url": "https://downloads.claude.ai/claude-code-releases/2.1.289/darwin-arm64/claude",
+          "sha256": "03d66745e3bb69ec727d66023696f3820bc0a00a8a5ba725eb6706d0c67cbe69",
+          "size": 229616464,
+          "format": "binary",
+          "member": null
+        }
+      }
+    },
+    "chatgpt_subscription": {
+      "version": "0.160.1",
+      "name": "codex",
+      "release_source": "https://releases.openai.com/codex/releases/0.160.1/release.json",
+      "setup_url": "https://developers.openai.com/codex/cli",
+      "platforms": {
+        "linux-x86_64": {
+          "url": "https://releases.openai.com/codex/releases/0.160.1/codex-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "9226581be592d18f7e7f740a352fdb63aa61e45e39f7eb9b09d3888c84bba33f",
+          "size": null,
+          "format": "tar.gz",
+          "member": "codex-x86_64-unknown-linux-musl"
+        },
+        "windows-x64": {
+          "url": "https://releases.openai.com/codex/releases/0.160.1/codex-x86_64-pc-windows-msvc.exe",
+          "sha256": "9e7c59c05cc1ce5677b1f94e835b2ac038ca3be14504e78d558eacdb0ea3f55d",
+          "size": null,
+          "format": "binary",
+          "member": null
+        },
+        "macos-arm64": {
+          "url": "https://releases.openai.com/codex/releases/0.160.1/codex-aarch64-apple-darwin.tar.gz",
+          "sha256": "670af2b049d9c95afb74d7da385f30c5033d13a07175001dd8958c51944984d0",
+          "size": null,
+          "format": "tar.gz",
+          "member": "codex-aarch64-apple-darwin"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# OpenAI Whisper is published as a source distribution. Install this shared
+# lock after the platform wheel lock with --no-build-isolation --no-deps.
+openai-whisper==20250625 \
+    --hash=sha256:37a91a3921809d9f44748ffc73c0a55c9f366c85a3ef5c2ae0cc09540432eb96

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=GazeCut
+GenericName=Multi-camera Director
+Comment=Record and direct local multi-camera video
+Exec=@EXEC@
+TryExec=@TRY_EXEC@
+Path=@WORKING_DIRECTORY@
+Icon=@ICON@
+Terminal=false
+Categories=AudioVideo;Video;
+StartupNotify=true
+X-GazeCut-Managed=true
+@INSTALL_ID@

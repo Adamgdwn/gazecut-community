@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-10-16",
+  "platform": "Windows 11 DirectShow",
+  "source": "Local C920 probes during the initial owner-authorized investigation. Endpoint identities and process addresses removed. No media retained.",
+  "advertised_modes": "pixel_format=yuyv422 min s=2304x1296 fps=2 max s=2304x1296 fps=2\nvcodec=mjpeg min s=1920x1080 fps=5 max s=1920x1080 fps=30",
+  "rejected_stderr": [
+    "[in#0 @ redacted] Could not set video options",
+    "[in#0 @ redacted] Error opening input: I/O error",
+    "Error opening input file video=[local endpoint].",
+    "Error opening input files: I/O error"
+  ],
+  "rejected_returncode": 4294967291,
+  "accepted_mode": {"width": 1920, "height": 1080, "fps": 30, "codec": "mjpeg"},
+  "accepted_returncode": 0,
+  "accepted_video_frames": 58,
+  "accepted_video_seconds": 1.99,
+  "combined_check": {"passed": true, "published_frames": 110, "elapsed_seconds": 10.0, "audio_seconds": 11.5, "invalid_audio_frames": 0, "cleanup_confirmed": true}
+}
