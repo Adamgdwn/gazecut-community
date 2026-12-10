@@ -27,9 +27,16 @@ no provider executable or model weight is included in this source tree.
 
 ## Watch it in use
 
-[Watch Adam's GazeCut demonstration on YouTube](https://www.youtube.com/watch?v=Wt48pm3eY-Y).
-This existing demonstration illustrates the workflow. See the platform matrix
-for the validation scope of the current source candidate.
+[![GazeCut walkthrough: automatic camera changes, non-destructive pause, and the finished local file](docs/assets/walkthrough-poster.png)](https://github.com/Adamgdwn/gazecut-community/releases/download/v0.1.0b7-source.1/gazecut-walkthrough.mp4)
+
+**[Play the 55-second walkthrough](https://github.com/Adamgdwn/gazecut-community/releases/download/v0.1.0b7-source.1/gazecut-walkthrough.mp4)** (MP4, 6 MB) - calibrate your
+camera positions once, turn toward a camera and GazeCut cuts to it while you
+keep talking, pause without the pause reaching the final video, and finish with
+a local file plus timed captions and draft publishing text.
+
+The recording interface is real. The camera tiles are sample footage and are
+labelled as such on screen, and the narration is synthesised. See the platform
+matrix for the validation scope of the current source candidate.
 
 ## Start here
 
