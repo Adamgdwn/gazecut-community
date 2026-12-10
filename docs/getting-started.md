@@ -19,9 +19,13 @@ Preserve any existing environment and media before setting up a separate checkou
 
 ## Windows
 
-Use PowerShell with CPython 3.12 x64 available through `py`:
+Use PowerShell with Git installed and CPython 3.12 x64 available through `py`.
+Run these commands from the folder where you want to keep GazeCut. If you
+already cloned the repository, open that checkout and start with `bootstrap.ps1`.
 
 ```powershell
+git clone https://github.com/Adamgdwn/gazecut-community.git
+cd gazecut-community
 .\scripts\bootstrap.ps1 -PythonVersion 3.12
 .\scripts\install-ffmpeg.ps1
 .\.venv\Scripts\python.exe -m gazecut --version
