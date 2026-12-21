@@ -116,6 +116,16 @@ def test_chapter_boundaries_include_final_length_and_integer_spacing(segments, p
     assert timed_speech(segments, 50) == ()
 
 
+def test_final_speech_running_past_the_video_keeps_timed_chapters(segments, package):
+    overrun = list(segments)
+    overrun[-1] = {**overrun[-1], "end": 104.4}
+    speech = timed_speech(overrun, 100)
+    assert len(speech) == 5 and speech[-1].end == 100.0
+    assert overrun[-1]["end"] == 104.4
+    assert topic_chapters(package["chapters"], speech, 100).startswith("00:00 Camera")
+    assert timed_speech(overrun, 80) == ()
+
+
 @pytest.mark.parametrize(
     "field,value",
     [
@@ -231,7 +241,7 @@ def test_research_failure_never_silently_generates_without_research(monkeypatch)
         publishing_research, "fetch_video_reference", Mock(side_effect=ResearchError("blocked"))
     )
     provider = describe.detect_provider(force_provider="chatgpt_subscription")
-    with pytest.raises(describe.DescribeError, match="Could not verify"):
+    with pytest.raises(describe.DescribeError, match="only 0 public page"):
         describe.generate_publishing_text(
             "Private reviewed speech",
             provider,

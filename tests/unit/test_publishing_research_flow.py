@@ -186,6 +186,153 @@ def test_research_with_no_public_examples_stops_and_suggests_broader_topic(monke
     assert search.call_args.kwargs["web_research"] is True
 
 
+def _reference(url: str, views: int) -> publishing_research.VideoReference:
+    return publishing_research.VideoReference(
+        url, f"Video {views}", "Channel", views, "2025-01-01", "2026-12-20T00:00:00+00:00", "d"
+    )
+
+
+# Shape of a real Claude web-search reply (2026-12-20): valid JSON followed by a
+# "Sources:" list that the web search tool asks the model to add.
+CLAUDE_REPLY_WITH_SOURCES = (
+    '{"candidates": ["https://www.youtube.com/watch?v=AAAAAAAAAAA", '
+    '"https://www.youtube.com/watch?v=BBBBBBBBBBB", '
+    '"https://www.youtube.com/watch?v=CCCCCCCCCCC", '
+    '"https://www.youtube.com/watch?v=DDDDDDDDDDD"]}\n\nSources:\n'
+    "- [Cybersecurity Basics](https://www.youtube.com/watch?v=AAAAAAAAAAA)\n"
+    "- [Small Business Security](https://www.youtube.com/watch?v=BBBBBBBBBBB)"
+)
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        CLAUDE_REPLY_WITH_SOURCES,
+        "```json\n" + CLAUDE_REPLY_WITH_SOURCES.split("\n\n")[0] + "\n```",
+        "Here are the videos: " + CLAUDE_REPLY_WITH_SOURCES,
+    ],
+)
+def test_research_reads_candidates_when_the_reply_adds_prose(monkeypatch, reply):
+    monkeypatch.setattr(subscriptions, "generate_subscription_text", Mock(return_value=reply))
+    fetched = []
+
+    def fetch(url, cancel=None):
+        fetched.append(url)
+        return _reference(url, 100 * len(fetched))
+
+    monkeypatch.setattr(publishing_research, "fetch_video_reference", fetch)
+
+    bundle = publishing_research.research_video_styles(
+        "claude_subscription", "sonnet", "cybersecurity basics for small businesses"
+    )
+
+    assert len(fetched) == 4
+    assert [v.views for v in bundle.videos] == [400, 300, 200]
+
+
+def test_research_skips_non_watch_entries_and_tolerates_one_unverifiable_page(monkeypatch):
+    reply = json.dumps(
+        {
+            "candidates": [
+                "https://www.youtube.com/shorts/AAAAAAAAAAA",
+                "https://www.youtube.com/@somechannel",
+                *(f"https://www.youtube.com/watch?v={c * 11}" for c in "BCDE"),
+                *(f"https://www.youtube.com/watch?v={c * 11}" for c in "FGH"),
+            ]
+        }
+    )
+    monkeypatch.setattr(subscriptions, "generate_subscription_text", Mock(return_value=reply))
+    fetched = []
+
+    def fetch(url, cancel=None):
+        fetched.append(url)
+        if url.endswith("B" * 11):
+            raise publishing_research.ResearchError("no checkable description")
+        return _reference(url, len(fetched))
+
+    monkeypatch.setattr(publishing_research, "fetch_video_reference", fetch)
+
+    bundle = publishing_research.research_video_styles(
+        "chatgpt_subscription", "gpt-6-sol", "cybersecurity"
+    )
+
+    assert not any("shorts" in url or "@" in url for url in fetched)
+    assert len(fetched) == publishing_research.MAX_CANDIDATES
+    assert len(bundle.videos) == 3
+
+
+def test_unreadable_research_reply_does_not_blame_the_topic(monkeypatch):
+    monkeypatch.setattr(
+        subscriptions, "generate_subscription_text", Mock(return_value="I could not search.")
+    )
+    with pytest.raises(publishing_research.ResearchError) as raised:
+        publishing_research.research_video_styles("claude_subscription", "sonnet", "cybersecurity")
+    assert "could not be read" in str(raised.value)
+    assert "broader" not in str(raised.value)
+
+
+def test_verification_shortfall_reports_counts(monkeypatch):
+    reply = json.dumps(
+        {"candidates": [f"https://www.youtube.com/watch?v={c * 11}" for c in "ABCD"]}
+    )
+    monkeypatch.setattr(subscriptions, "generate_subscription_text", Mock(return_value=reply))
+
+    def fetch(url, cancel=None):
+        if url.endswith(("A" * 11, "B" * 11)):
+            raise publishing_research.ResearchError("no checkable description")
+        return _reference(url, 1)
+
+    monkeypatch.setattr(publishing_research, "fetch_video_reference", fetch)
+    with pytest.raises(
+        publishing_research.ResearchError, match="found 4 related videos, but only 2"
+    ):
+        publishing_research.research_video_styles("claude_subscription", "sonnet", "cybersecurity")
+
+
+@pytest.mark.parametrize(
+    ("stderr", "events", "category"),
+    [
+        ("error: unexpected argument '--disable' found", [], "helper version"),
+        ("You've hit your usage limit. Try again later.", [], "usage limit"),
+        ("Not logged in. Please run /login", [], "sign-in"),
+        ("", [{"type": "result", "is_error": True, "result": "Invalid model: sonnet-x"}], "model"),
+        ("", [{"type": "turn.failed", "error": {"message": "stream error: network"}}], "network"),
+        ("", [], "unspecified"),
+    ],
+)
+def test_component_failures_are_classified_without_keeping_their_text(stderr, events, category):
+    output = "\n".join(map(json.dumps, events))
+    assert subscriptions.failure_category(output, stderr) == category
+
+
+def test_ordinary_research_results_never_drive_the_failure_category():
+    # A cybersecurity search result naturally mentions authentication and rate limits.
+    output = json.dumps(
+        {
+            "type": "user",
+            "message": {"content": [{"type": "tool_result", "content": "authentication 401"}]},
+        }
+    )
+    assert subscriptions.failure_category(output, "") == "unspecified"
+
+
+@pytest.mark.parametrize("preset", ["chatgpt_subscription", "claude_subscription"])
+def test_failed_research_message_names_the_reason(monkeypatch, preset):
+    from pathlib import Path
+
+    monkeypatch.setattr(subscriptions, "find_subscription_helper", lambda _: Path("native"))
+    monkeypatch.setattr(subscriptions, "subscription_connected", lambda *a, **k: True)
+    monkeypatch.setattr(
+        subscriptions, "_run", Mock(return_value=(1, "", "You've hit your usage limit"))
+    )
+    with pytest.raises(subscriptions.SubscriptionError, match="usage limit"):
+        subscriptions.generate_subscription_text(
+            preset, "chosen", "rules", "public topic", web_research=True
+        )
+    with pytest.raises(subscriptions.SubscriptionError, match="usage limit"):
+        subscriptions.generate_subscription_text(preset, "chosen", "rules", "reviewed text")
+
+
 def test_cancel_discards_a_late_generation_result_and_keeps_prior_draft(
     qtbot, monkeypatch, timed_review, complete_text
 ):

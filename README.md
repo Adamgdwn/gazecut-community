@@ -9,8 +9,20 @@ This is calibrated face-direction switching, rather than precision eye tracking.
 
 Source version: **0.1.0b7**. Original project material in this repository is
 licensed under **GPL-3.0-only**. This repository provides source and offers no
-new official installer. Three card illustrations were regenerated for this
-source release; application logic is unchanged. See [artwork provenance](docs/artwork-provenance.md).
+new official installer. Three card illustrations were regenerated for the
+initial source release. See [artwork provenance](docs/artwork-provenance.md).
+
+## Unreleased source changes
+
+- AI connection settings fit smaller windows even with long provider names.
+- Publishing research can read replies with extra text or a list of sources.
+  It checks up to six video links and still requires three verified examples.
+  If research fails, GazeCut keeps your draft and explains what to try next.
+- Captions and chapters stay available when the last speech segment starts
+  inside the video but ends too late. GazeCut trims the final cue to the
+  video length and leaves the saved transcript timing unchanged.
+
+Supported connections, sign-in and consent requirements remain the same.
 
 ## What you can do
 
@@ -74,5 +86,5 @@ Read [LICENSE](LICENSE), [COPYRIGHT.md](COPYRIGHT.md),
 [third-party notices](THIRD_PARTY_NOTICES.md) and [brand terms](TRADEMARKS.md).
 Separate components retain their own terms. Contributions retain their authors'
 copyright and use the [DCO](DCO.txt). This source licence does not change prior package
-terms or existing customer commitments. No application functionality changes
-are part of this transition.
+terms or existing customer commitments. The initial open source transition
+made no application functionality changes.

@@ -4670,6 +4670,10 @@ def test_desktop_physical_check_rejects_unready_microphone(qtbot, tmp_path, fail
         device_check_duration_ms=60_000,
     )
     qtbot.addWidget(window)
+    style = QStyleFactory.create("Fusion")
+    style.setParent(window)
+    window.setStyle(style)
+    window.setStyleSheet(APPLICATION_STYLE)
     window.show()
 
     qtbot.mouseClick(window.device_button, Qt.MouseButton.LeftButton)

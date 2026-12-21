@@ -25,6 +25,7 @@ import numpy as np
 from gazecut.application_directories import write_private_application_text
 from gazecut.media.probe import MINIMUM_MICROPHONE_PEAK_DBFS, MediaProbeError, probe_media
 from gazecut.publishing_package import SYSTEM_PROMPT as _DESCRIPTION_SYSTEM
+from gazecut.publishing_package import end_within_video
 from gazecut.runtime_paths import (
     whisper_base_model_manifest_path,
     whisper_base_model_path,
@@ -653,7 +654,8 @@ def prepare_chapters(
 def generate_srt(segments: list[dict], duration_seconds: float) -> str:
     """Validate final-video timing and format plain, sequential SubRip cues.
 
-    Reject invalid timing instead of sorting, shifting or guessing speech times.
+    Reject invalid timing instead of sorting, shifting or guessing speech times. The one
+    exception: a final cue running past the video's end ends with the video.
     Empty speech produces no file. Millisecond rounding never extends the final.
     """
     if (
@@ -662,6 +664,7 @@ def generate_srt(segments: list[dict], duration_seconds: float) -> str:
         or not math.isfinite(duration_seconds * 1000)
     ):
         raise DescribeError("The finished video's duration could not be checked.")
+    segments = end_within_video(segments, duration_seconds)
     duration_ms = math.floor(duration_seconds * 1000)
     cues: list[str] = []
     previous_end = 0.0

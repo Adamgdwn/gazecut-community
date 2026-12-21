@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -45,6 +46,75 @@ SUBSCRIPTION_ROUTES = {
 }
 MAX_OUTPUT_BYTES = 1_000_000
 logger = logging.getLogger("gazecut.subscriptions")
+
+# A failed component is described by category only. Its text can echo the
+# reviewed transcript or research results, so it is never logged or shown.
+_FAILURE_PATTERNS = (
+    (
+        "helper version",
+        r"unexpected argument|unrecognized (?:option|argument)|unknown (?:option|flag|argument|"
+        r"feature)|invalid value for|no such (?:option|subcommand)",
+    ),
+    (
+        "model",
+        r"invalid model|model\b.{0,60}\b(?:not found|not supported|unsupported|invalid|"
+        r"unavailable|does not exist|not available)",
+    ),
+    (
+        "usage limit",
+        r"usage limit|rate.?limit|quota|too many requests|\b429\b|limit reached|hit your limit",
+    ),
+    (
+        "sign-in",
+        r"not logged in|log ?in again|please (?:log|sign) ?in|unauthori[sz]ed|\b401\b|"
+        r"authenticat|expired",
+    ),
+    (
+        "network",
+        r"network|connection (?:refused|reset|error)|could not resolve|getaddrinfo|ECONN|offline",
+    ),
+)
+FAILURE_REASONS = {
+    "helper version": (
+        "the sign-in component did not accept GazeCut's request and may be out of date. "
+        "Choose Set up sign-in in AI Description Settings to refresh it"
+    ),
+    "model": "the selected model was not accepted. Check the model in AI Description Settings",
+    "usage limit": "the subscription reported a usage limit. Wait for it to reset, then retry",
+    "sign-in": (
+        "the sign-in needs renewing. Choose Connect subscription in AI Description Settings"
+    ),
+    "network": "the service could not be reached. Check the internet connection and retry",
+    "unspecified": "the sign-in component did not give a recognisable reason",
+}
+
+
+def failure_category(output: str, error: str) -> str:
+    """Classify a failed component run without retaining any of its text.
+
+    Only the component's error stream and its explicit error events are read,
+    never ordinary results, which may contain searched pages or drafted text.
+    """
+    parts = [error[-20_000:]]
+    for line in output.splitlines()[-200:]:
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(event, dict):
+            continue
+        item = event.get("item")
+        if event.get("type") in ("error", "turn.failed"):
+            parts.append(json.dumps(event)[:4000])
+        elif isinstance(item, dict) and item.get("type") == "error":
+            parts.append(str(item.get("message", ""))[:4000])
+        elif event.get("type") == "result" and event.get("is_error"):
+            parts.append(str(event.get("result", ""))[:4000])
+    text = "\n".join(parts)
+    for category, pattern in _FAILURE_PATTERNS:
+        if re.search(pattern, text, re.IGNORECASE):
+            return category
+    return "unspecified"
 
 
 class SubscriptionConnection(StrEnum):
@@ -234,15 +304,15 @@ def _run(
                     )
                 output.seek(0)
                 errors.seek(0)
+                stdout = output.read(MAX_OUTPUT_BYTES).decode("utf-8", "replace")
+                stderr = errors.read(MAX_OUTPUT_BYTES).decode("utf-8", "replace")
                 if process.returncode != 0:
                     logger.warning(
-                        "Subscription component failed (exit code %s)", process.returncode
+                        "Subscription component failed (exit code %s, reason: %s)",
+                        process.returncode,
+                        failure_category(stdout, stderr),
                     )
-                return (
-                    process.returncode,
-                    output.read(MAX_OUTPUT_BYTES).decode("utf-8", "replace"),
-                    errors.read(MAX_OUTPUT_BYTES).decode("utf-8", "replace"),
-                )
+                return process.returncode, stdout, stderr
             finally:
                 _stop(process)
 
@@ -334,14 +404,13 @@ def generate_subscription_text(
                 ["--verbose", "--allowedTools", "WebSearch", "--permission-mode", "dontAsk"]
             )
         run_options = {"cancel": cancel} if cancel is not None else {}
-        code, output, _ = _run(arguments, input_text=source, timeout=180, **run_options)
+        code, output, error = _run(arguments, input_text=source, timeout=180, **run_options)
         if web_research:
             if code != 0:
-                raise SubscriptionError(
-                    "Public-video research failed. Your draft is kept. Retry or explicitly turn"
-                    " research off."
-                )
+                raise SubscriptionError(_research_failure(output, error))
             return _research_response(preset, output)
+        if code != 0:
+            raise SubscriptionError(_generation_failure(output, error))
         try:
             payload = json.loads(output)
             text = payload["result"]
@@ -398,22 +467,37 @@ def generate_subscription_text(
         if web_research:
             arguments.insert(-1, "--json")
         run_options = {"cancel": cancel} if cancel is not None else {}
-        code, text, _ = _run(
+        code, text, error = _run(
             arguments, input_text=system + "\n\n" + source, timeout=180, **run_options
         )
         if web_research:
             if code != 0:
-                raise SubscriptionError(
-                    "Public-video research failed. Your draft is kept. Retry or explicitly turn"
-                    " research off."
-                )
+                raise SubscriptionError(_research_failure(text, error))
             return _research_response(preset, text)
-    if code != 0 or not text.strip():
+        if code != 0:
+            raise SubscriptionError(_generation_failure(text, error))
+    if not text.strip():
         raise SubscriptionError(
             "Subscription generation failed. Your review is kept. "
             "GazeCut did not switch providers or use API billing."
         )
     return text.strip()
+
+
+def _research_failure(output: str, error: str) -> str:
+    reason = FAILURE_REASONS[failure_category(output, error)]
+    return (
+        f"Public-video research failed: {reason}. Your draft is kept. Retry, or explicitly "
+        "turn research off."
+    )
+
+
+def _generation_failure(output: str, error: str) -> str:
+    reason = FAILURE_REASONS[failure_category(output, error)]
+    return (
+        f"Subscription generation failed: {reason}. Your review is kept. "
+        "GazeCut did not switch providers or use API billing."
+    )
 
 
 def _research_response(preset: str, output: str) -> str:

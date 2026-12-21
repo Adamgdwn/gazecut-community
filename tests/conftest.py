@@ -12,6 +12,7 @@ _DESKTOP_TEST_MODULES = frozenset(
         "test_phone_connection.py",
         "test_publishing_handoff.py",
         "test_synthetic_recording.py",
+        "test_subscriptions.py",
     }
 )
 

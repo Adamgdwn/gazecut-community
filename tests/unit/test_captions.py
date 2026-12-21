@@ -43,7 +43,7 @@ def test_srt_rounding_hours_unicode_and_blank_lines() -> None:
         {"start": -1, "end": 2, "text": "bad"},
         {"start": 2, "end": 1, "text": "bad"},
         {"start": 2, "end": 2, "text": "bad"},
-        {"start": 0, "end": 11, "text": "past the final"},
+        {"start": 10, "end": 11, "text": "starts after the final"},
         {"start": math.nan, "end": 2, "text": "bad"},
         {"start": 0, "end": math.inf, "text": "bad"},
         {"start": "0", "end": 2, "text": "bad"},
@@ -63,6 +63,25 @@ def test_invalid_caption_cue_is_rejected(segment) -> None:
 def test_invalid_final_duration_is_rejected(duration) -> None:
     with pytest.raises(describe.DescribeError, match="duration"):
         describe.generate_srt([], duration)
+
+
+def test_final_cue_running_past_the_video_ends_with_it() -> None:
+    # Whisper often times the last words past the end of the audio.
+    segments = [
+        {"start": 0, "end": 2, "text": "first"},
+        {"start": 8.5, "end": 16.3, "text": "goodbye"},
+    ]
+    captions = describe.generate_srt(segments, 10)
+    assert captions.endswith("2\n00:00:08,500 --> 00:00:10,000\ngoodbye\n\n")
+    assert segments[-1]["end"] == 16.3
+
+
+def test_only_the_final_cue_may_run_past_the_video() -> None:
+    with pytest.raises(describe.DescribeError, match="Caption cue 1 rejected"):
+        describe.generate_srt(
+            [{"start": 0, "end": 11, "text": "early"}, {"start": 11, "end": 12, "text": "late"}],
+            10,
+        )
 
 
 def test_overlapping_and_reversed_cues_are_not_silently_retimed() -> None:
@@ -186,7 +205,7 @@ def test_cli_export_is_opt_in_and_preserves_stdout(local_pipeline, capsys, srt):
 def test_cli_bad_timing_and_silence_have_honest_status(local_pipeline, capsys):
     video, _, segments = local_pipeline
     args = ["describe", str(video), "--provider", "none", "--srt"]
-    segments[0]["end"] = 100
+    segments[0]["start"] = 2.0  # after its own end
     assert main(args) == 1
     assert "Captions unavailable" in capsys.readouterr().err
     segments.clear()

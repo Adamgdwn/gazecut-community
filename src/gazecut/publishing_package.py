@@ -82,8 +82,38 @@ class TimedSpeech:
     text: str
 
 
+def end_within_video(segments: Sequence[dict], duration: float) -> list[dict]:
+    """Move only the final segment's end back to the video's end.
+
+    Whisper often times the last words past the end of the audio. Speech cannot run
+    past the finished video, so a final segment that starts inside the video ends
+    with it. Every other timing error is left unchanged for the caller to reject.
+    """
+    segments = list(segments)
+    if not segments or type(duration) not in (int, float) or not math.isfinite(duration):
+        return segments
+    last = segments[-1]
+    try:
+        start, end = last["start"], last["end"]
+        overruns = (
+            type(start) in (int, float)
+            and type(end) in (int, float)
+            and math.isfinite(start)
+            and math.isfinite(end)
+            and 0 <= start < duration < end
+        )
+    except (KeyError, TypeError, OverflowError):
+        return segments
+    if overruns:
+        segments[-1] = {**last, "end": float(duration)}
+    return segments
+
+
 def timed_speech(segments: Sequence[dict], duration: float) -> tuple[TimedSpeech, ...]:
-    """Reject bad clocks rather than sorting, shifting or fabricating alignment."""
+    """Reject bad clocks rather than sorting, shifting or fabricating alignment.
+
+    The single exception is a final segment running past the video's end.
+    """
     if (
         not segments
         or type(duration) not in (int, float)
@@ -91,6 +121,7 @@ def timed_speech(segments: Sequence[dict], duration: float) -> tuple[TimedSpeech
         or duration <= 0
     ):
         return ()
+    segments = end_within_video(segments, duration)
     result = []
     for index, segment in enumerate(segments):
         try:

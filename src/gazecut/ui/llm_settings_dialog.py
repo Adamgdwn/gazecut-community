@@ -151,6 +151,10 @@ class LLMSettingsDialog(QDialog):
         outer.addLayout(form)
 
         self._preset_combo = QComboBox()
+        self._preset_combo.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
+        self._preset_combo.setMinimumContentsLength(12)
         for label, _ in _PRESETS:
             self._preset_combo.addItem(label)
         provider_label = QLabel("Provider:")
